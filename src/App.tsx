@@ -23,7 +23,7 @@ const APPS = [
     id: "audio-reader",
     title: "Audio Reader",
     description: "Pembaca otomatis naskah (TTS).",
-    url: "https://file-reader-nat.vercel.app/",
+    url: "https://audio-reader-omega.vercel.app/",
     icon: Volume2,
     color: "text-blue-400",
     bg: "bg-blue-400/10",
