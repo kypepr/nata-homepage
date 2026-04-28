@@ -1,15 +1,7 @@
-import { ArrowRight, ArrowRightLeft, BookOpen, Heart, Mail, Volume2 } from "lucide-react";
+import { ArrowRight, ArrowRightLeft, BookOpen, Heart, Mail, Volume2, Copy, Check } from "lucide-react";
+import { useState } from "react";
 
 const APPS = [
-  {
-    id: "braille-conversion",
-    title: "Konversi Braille",
-    description: "Ubah teks Latin & Arab ke Braille.",
-    url: "https://braillemate-gamma.vercel.app/",
-    icon: ArrowRightLeft,
-    color: "text-amber-400",
-    bg: "bg-amber-400/10",
-  },
   {
     id: "braille-learning",
     title: "Braille Mate",
@@ -18,6 +10,15 @@ const APPS = [
     icon: BookOpen,
     color: "text-emerald-400",
     bg: "bg-emerald-400/10",
+  },
+  {
+    id: "braille-conversion",
+    title: "Konversi Braille",
+    description: "Ubah teks Latin & Arab ke Braille.",
+    url: "https://braillemate-gamma.vercel.app/",
+    icon: ArrowRightLeft,
+    color: "text-amber-400",
+    bg: "bg-amber-400/10",
   },
   {
     id: "audio-reader",
@@ -31,6 +32,15 @@ const APPS = [
 ];
 
 export default function App() {
+  const [copiedRekening, setCopiedRekening] = useState(false);
+  const [copiedEmail, setCopiedEmail] = useState(false);
+
+  const handleCopy = (text: string, setter: (val: boolean) => void) => {
+    navigator.clipboard.writeText(text);
+    setter(true);
+    setTimeout(() => setter(false), 2000);
+  };
+
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 font-sans sm:flex sm:items-center sm:justify-center sm:p-4">
       {/* Mobile Container */}
@@ -89,25 +99,38 @@ export default function App() {
             <div className="flex flex-col space-y-3">
               
               {/* Payment Info */}
-              <div className="bg-white/5 rounded-2xl p-4 border border-white/5 flex flex-col justify-center">
+              <button 
+                onClick={() => handleCopy("123455xxxx", setCopiedRekening)}
+                className="bg-white/5 rounded-2xl p-4 border border-white/5 flex flex-col justify-center text-left hover:bg-white/10 active:scale-[0.98] transition-all"
+              >
                 <div className="flex items-center gap-1.5 mb-1.5">
                   <Heart className="w-4 h-4 text-amber-500" />
                   <span className="text-xs font-semibold text-slate-300">Dukung Aplikasi</span>
                 </div>
-                <div className="flex items-center justify-between mt-1">
-                  <div className="text-sm text-slate-400">BCA <span className="text-xs">a/n Remisha</span></div>
-                  <div className="text-base font-mono font-bold text-white tracking-wide">123455xxxx</div>
+                <div className="flex items-center gap-3 mt-1 relative">
+                  <div className="flex-1">
+                    <div className="text-sm text-slate-400 leading-tight">BCA <span className="text-xs">a/n Remisha</span></div>
+                    <div className="text-base font-mono font-bold text-white tracking-wide mt-0.5">123455xxxx</div>
+                  </div>
+                  <div className="shrink-0 w-8 h-8 flex items-center justify-center rounded-lg bg-white/10 text-slate-300">
+                    {copiedRekening ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
+                  </div>
                 </div>
-              </div>
+              </button>
 
               {/* Contact */}
-              <a 
-                href="mailto:abcxxxxx@gmail.com" 
-                className="bg-white/5 border border-white/5 rounded-2xl p-4 flex items-center justify-center gap-2 text-sm font-medium text-slate-400 hover:text-amber-400 active:bg-white/10 transition-colors"
+              <button
+                onClick={() => handleCopy("abcxxxxx@gmail.com", setCopiedEmail)}
+                className="bg-white/5 border border-white/5 rounded-2xl p-4 flex items-center justify-between text-sm font-medium text-slate-400 hover:text-white hover:bg-white/10 active:scale-[0.98] transition-all text-left"
               >
-                <Mail className="w-4 h-4" />
-                <span>Kendala & Saran: <span className="text-white">abcxxxxx@gmail.com</span></span>
-              </a>
+                <div className="flex items-center gap-2">
+                  <Mail className="w-4 h-4" />
+                  <span>Kendala & Saran: <span className="text-white">abcxxxxx@gmail.com</span></span>
+                </div>
+                <div className="shrink-0 w-8 h-8 -mr-2 flex items-center justify-center rounded-lg text-slate-400">
+                  {copiedEmail ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
+                </div>
+              </button>
 
             </div>
           </footer>
